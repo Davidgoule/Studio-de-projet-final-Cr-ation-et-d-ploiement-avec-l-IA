@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dee Flix — Votre Cinéma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-dee">DEE</span><span class="logo-flix">FLIX</span>
+      </div>
+      <nav class="genre-nav" id="genre-nav">
+        <button class="genre-btn active" data-genre="">Tout</button>
+        <button class="genre-btn" data-genre="28">Action</button>
+        <button class="genre-btn" data-genre="35">Comédie</button>
+        <button class="genre-btn" data-genre="18">Drame</button>
+        <button class="genre-btn" data-genre="27">Horreur</button>
+        <button class="genre-btn" data-genre="878">Sci-Fi</button>
+        <button class="genre-btn" data-genre="10749">Romance</button>
+        <button class="genre-btn" data-genre="16">Animation</button>
+      </nav>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="movie-search" placeholder="Titre, acteur, mot-clé…" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero-section">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-content" id="hero-content">
+        <div class="hero-badge">À la une</div>
+        <h2 class="hero-title" id="hero-title">Chargement…</h2>
+        <p class="hero-overview" id="hero-overview"></p>
+        <div class="hero-meta" id="hero-meta"></div>
+        <button class="hero-btn" id="hero-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Voir les détails
+        </button>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="catalog-header">
+        <h3 id="catalog-title">Films populaires</h3>
+        <div class="sort-wrap">
+          <select id="sort-select">
+            <option value="popularity.desc">Popularité</option>
+            <option value="vote_average.desc">Mieux notés</option>
+            <option value="release_date.desc">Récents</option>
+            <option value="revenue.desc">Box-office</option>
+          </select>
+        </div>
+      </div>
+      <div class="movie-grid" id="movie-grid">
+        <p class="msg" id="state-msg">Chargement…</p>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DÉTAIL -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-body">
+        <div class="modal-poster-wrap">
+          <img id="modal-poster" src="" alt="" class="modal-poster">
+          <div class="modal-score" id="modal-score"></div>
+        </div>
+        <div class="modal-info">
+          <p class="modal-tagline" id="modal-tagline"></p>
+          <h2 id="modal-title" class="modal-movie-title"></h2>
+          <div class="modal-tags" id="modal-tags"></div>
+          <p class="modal-overview" id="modal-overview"></p>
+          <div class="modal-details" id="modal-details"></div>
+          <div class="modal-cast" id="modal-cast"></div>
+          <div class="modal-trailer" id="modal-trailer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
